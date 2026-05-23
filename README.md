@@ -101,8 +101,8 @@ Founder of Anantyug.AI
 
 ## 📢 Connect With Me
 
-LinkedIn: (Add Your LinkedIn Profile)
-GitHub: (Add Your GitHub Profile)
+LinkedIn: (www.linkedin.com/in/anujkushwahtech)
+Email: (anujkushwahx@gmail.com)
 
 ---
 
