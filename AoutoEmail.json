@@ -1,0 +1,276 @@
+{
+  "name": "AoutoEmail",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "fac3e228-76ac-40db-8a8b-0114810a48ef",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM",
+          "mode": "list",
+          "cachedResultName": "User_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1140073898,
+          "mode": "list",
+          "cachedResultName": "User Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM/edit#gid=1140073898"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -48,
+        -16
+      ],
+      "id": "dad3bb0a-df1e-4b9a-9415-583ef0b4088b",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NqhZMiIPuTlCrkuv",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        176,
+        -16
+      ],
+      "id": "3c4b294b-e618-4a25-bd03-fabc2ebd48db",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Boost Youre Business withe AI Aoutomation ",
+        "message": "=Hello ,  {{ $json['First Name'] }}\n\nI hope you're doing well.\n\nI help businesses automate their workflow and customer handling using custom AI Agents and smart automation systems. From lead generation and auto-replies to CRM workflows and business automation, I create solutions that save time, reduce manual work, and increase conversions.\n\nIf you're looking to scale your business with AI-powered systems, I’d love to connect and discuss how I can help.\n\nRegards,\nAnuj\n\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        80
+      ],
+      "id": "cc9b7040-5e64-49c9-8f6d-b09140792f0d",
+      "name": "Send a message",
+      "webhookId": "502b7345-2d36-4ba8-b19e-abcb03436c51",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "loxEhRsvBQa4Vx82",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM",
+          "mode": "list",
+          "cachedResultName": "User_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1140073898,
+          "mode": "list",
+          "cachedResultName": "User Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11L-uukwzsMcQCFeTDewIx7CVunDf63QLF1LduKfHWrM/edit#gid=1140073898"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email Sent": "Succses",
+            "SubmittedAt": "={{ $('Get row(s) in sheet').item.json.SubmittedAt }}"
+          },
+          "matchingColumns": [
+            "SubmittedAt"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "SubmittedAt",
+              "displayName": "SubmittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email Sent",
+              "displayName": "Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        80
+      ],
+      "id": "5565e0a3-2103-4a2e-a9c3-604de7903b55",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NqhZMiIPuTlCrkuv",
+          "name": "Google Sheets account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "541e7907-17f4-4752-97e9-5b5c3cbe80e6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a626d1e910cc495e6ad43f402d1bfe885384cee337699bf8b674a7e9e9a2e7f0"
+  },
+  "id": "eBs3Gn5gaoiCcQyH",
+  "tags": []
+}
